@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AlgaeAir — Breathe Cleaner with Nature's Technology</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+--green-50:#f0fdf4;--green-100:#dcfce7;--green-200:#bbf7d0;--green-300:#86efac;
+--green-400:#4ade80;--green-500:#22c55e;--green-600:#16a34a;--green-700:#15803d;
+--green-800:#166534;--green-900:#14532d;
+--gray-50:#f9fafb;--gray-100:#f3f4f6;--gray-200:#e5e7eb;--gray-300:#d1d5db;
+--gray-400:#9ca3af;--gray-500:#6b7280;--gray-600:#4b5563;--gray-700:#374151;
+--gray-800:#1f2937;--gray-900:#111827;
+--yellow-400:#facc15;--yellow-500:#eab308;
+--red-500:#ef4444;--red-600:#dc2626;
+--blue-500:#3b82f6;--blue-600:#2563eb;
+--shadow-sm:0 1px 2px rgba(0,0,0,.05);--shadow:0 1px 3px rgba(0,0,0,.1),0 1px 2px rgba(0,0,0,.06);
+--shadow-md:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -1px rgba(0,0,0,.06);
+--shadow-lg:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -2px rgba(0,0,0,.05);
+--shadow-xl:0 20px 25px -5px rgba(0,0,0,.1),0 10px 10px -5px rgba(0,0,0,.04);
+--radius:8px;--radius-lg:12px;--radius-xl:16px;--radius-full:9999px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;color:var(--gray-800);background:#fff;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+input,select,textarea{font-family:inherit;font-size:inherit}
+img{max-width:100%;display:block}
+
+/* Utility Classes */
+.container{max-width:1280px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border-radius:var(--radius);font-weight:600;font-size:14px;transition:all .2s;white-space:nowrap}
+.btn-primary{background:var(--green-600);color:#fff}.btn-primary:hover{background:var(--green-700);transform:translateY(-1px);box-shadow:var(--shadow-md)}
+.btn-secondary{background:#fff;color:var(--green-700);border:2px solid var(--green-600)}.btn-secondary:hover{background:var(--green-50)}
+.btn-dark{background:var(--gray-900);color:#fff}.btn-dark:hover{background:var(--gray-800)}
+.btn-sm{padding:8px 16px;font-size:13px}
+.btn-lg{padding:16px 32px;font-size:16px}
+.btn-full{width:100%}
+.badge{display:inline-flex;align-items:center;padding:4px 10px;border-radius:var(--radius-full);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.badge-green{background:var(--green-100);color:var(--green-800)}
+.badge-red{background:#fef2f2;color:var(--red-600)}
+.badge-blue{background:#eff6ff;color:var(--blue-600)}
+.section-title{font-size:clamp(24px,4vw,36px);font-weight:800;color:var(--gray-900);margin-bottom:8px}
+.section-sub{color:var(--gray-500);font-size:16px;max-width:600px}
+
+/* Header */
+.header{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--gray-100);transition:box-shadow .3s}
+.header.scrolled{box-shadow:var(--shadow-md)}
+.header-top{background:var(--green-800);color:var(--green-100);text-align:center;padding:8px;font-size:13px;font-weight:500}
+.header-main{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;max-width:1280px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:8px;font-size:24px;font-weight:800;color:var(--green-700);cursor:pointer}
+.logo span{font-size:28px}
+.nav{display:flex;align-items:center;gap:32px}
+.nav a{font-weight:500;color:var(--gray-600);transition:color .2s;cursor:pointer;position:relative}
+.nav a:hover,.nav a.active{color:var(--green-600)}
+.nav a.active::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:2px;background:var(--green-600);border-radius:2px}
+.header-actions{display:flex;align-items:center;gap:16px}
+.search-box{display:flex;align-items:center;background:var(--gray-100);border-radius:var(--radius-full);padding:8px 16px;gap:8px;width:240px;transition:all .3s}
+.search-box:focus-within{background:#fff;box-shadow:0 0 0 2px var(--green-500);width:280px}
+.search-box input{border:none;background:none;outline:none;width:100%;font-size:14px;color:var(--gray-700)}
+.icon-btn{position:relative;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:var(--radius-full);transition:background .2s;color:var(--gray-600)}
+.icon-btn:hover{background:var(--gray-100);color:var(--green-600)}
+.icon-btn .count{position:absolute;top:-2px;right:-2px;background:var(--red-500);color:#fff;font-size:10px;font-weight:700;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.mobile-menu-btn{display:none;flex-direction:column;gap:5px;padding:8px}
+.mobile-menu-btn span{width:22px;height:2px;background:var(--gray-700);border-radius:2px;transition:all .3s}
+
+/* Mobile Menu */
+.mobile-nav{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.5);z-index:2000}
+.mobile-nav-content{background:#fff;width:300px;height:100%;padding:24px;overflow-y:auto}
+.mobile-nav-content .close-btn{float:right;font-size:24px;color:var(--gray-500)}
+.mobile-nav-content nav{margin-top:48px;display:flex;flex-direction:column;gap:8px}
+.mobile-nav-content nav a{padding:12px 16px;border-radius:var(--radius);font-size:16px;font-weight:500;color:var(--gray-700);cursor:pointer}
+.mobile-nav-content nav a:hover{background:var(--green-50);color:var(--green-600)}
+
+/* Hero */
+.hero{background:linear-gradient(135deg,var(--green-900) 0%,var(--green-700) 50%,var(--green-600) 100%);color:#fff;padding:80px 0;position:relative;overflow:hidden;min-height:600px;display:flex;align-items:center}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.hero-content{position:relative;z-index:1;max-width:600px}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.15);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.2);padding:8px 16px;border-radius:var(--radius-full);font-size:13px;font-weight:600;margin-bottom:24px}
+.hero h1{font-size:clamp(32px,5vw,56px);font-weight:900;line-height:1.1;margin-bottom:20px}
+.hero h1 em{font-style:normal;color:var(--green-300)}
+.hero p{font-size:18px;opacity:.9;margin-bottom:32px;line-height:1.7}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:40px;margin-top:48px;padding-top:32px;border-top:1px solid rgba(255,255,255,.2)}
+.hero-stats div{text-align:center}
+.hero-stats strong{display:block;font-size:28px;font-weight:800}
+.hero-stats span{font-size:13px;opacity:.8}
+.hero-image{position:absolute;right:5%;top:50%;transform:translateY(-50%);font-size:200px;opacity:.2;filter:blur(2px)}
+.hero-float{position:absolute;border-radius:50%;background:rgba(255,255,255,.08);animation:float 6s ease-in-out infinite}
+.hero-float:nth-child(1){width:200px;height:200px;top:10%;right:10%;animation-delay:0s}
+.hero-float:nth-child(2){width:150px;height:150px;bottom:15%;right:25%;animation-delay:2s}
+.hero-float:nth-child(3){width:100px;height:100px;top:30%;right:35%;animation-delay:4s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0);}50%{transform:translateY(-20px) rotate(5deg);}}
+
+/* Stats Bar */
+.stats-bar{background:var(--gray-900);color:#fff;padding:40px 0}
+.stats-bar .container{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center}
+.stats-bar .stat-icon{font-size:32px;margin-bottom:8px}
+.stats-bar .stat-value{font-size:28px;font-weight:800;color:var(--green-400)}
+.stats-bar .stat-label{font-size:13px;color:var(--gray-400);margin-top:4px}
+
+/* Section */
+.section{padding:80px 0}
+.section-header{text-align:center;margin-bottom:48px}
+
+/* Product Grid */
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px}
+.product-card{background:#fff;border-radius:var(--radius-xl);overflow:hidden;border:1px solid var(--gray-200);transition:all .3s;position:relative}
+.product-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-xl);border-color:var(--green-200)}
+.product-card-img{position:relative;padding:32px;background:linear-gradient(135deg,var(--green-50),#f0f9ff);text-align:center;font-size:80px;min-height:220px;display:flex;align-items:center;justify-content:center}
+.product-card-badges{position:absolute;top:12px;left:12px;display:flex;flex-direction:column;gap:6px}
+.product-card-wishlist{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);cursor:pointer;transition:all .2s;font-size:16px;border:none}
+.product-card-wishlist:hover{transform:scale(1.1)}
+.product-card-wishlist.active{color:var(--red-500)}
+.product-card-body{padding:20px}
+.product-card-category{font-size:12px;font-weight:600;color:var(--green-600);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.product-card-title{font-size:16px;font-weight:700;color:var(--gray-900);margin-bottom:8px;cursor:pointer;transition:color .2s}
+.product-card-title:hover{color:var(--green-600)}
+.product-card-rating{display:flex;align-items:center;gap:6px;margin-bottom:12px}
+.stars{color:var(--yellow-400);font-size:14px}
+.rating-count{font-size:13px;color:var(--gray-500)}
+.product-card-price{display:flex;align-items:center;gap:8px;margin-bottom:16px}
+.price-current{font-size:22px;font-weight:800;color:var(--gray-900)}
+.price-old{font-size:15px;color:var(--gray-400);text-decoration:line-through}
+.price-discount{font-size:12px;font-weight:700;color:var(--green-600);background:var(--green-100);padding:2px 8px;border-radius:var(--radius-full)}
+.product-card-footer{display:flex;gap:8px}
+.product-card-footer .btn{flex:1}
+.product-card-features{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.product-card-features span{font-size:11px;background:var(--gray-100);color:var(--gray-600);padding:4px 8px;border-radius:var(--radius-full)}
+
+/* How it Works */
+.how-it-works{background:var(--green-50)}
+.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.step-card{text-align:center;padding:40px 24px;background:#fff;border-radius:var(--radius-xl);box-shadow:var(--shadow);position:relative}
+.step-number{position:absolute;top:-16px;left:50%;transform:translateX(-50%);width:32px;height:32px;background:var(--green-600);color:#fff;font-size:14px;font-weight:800;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.step-icon{font-size:48px;margin-bottom:16px}
+.step-card h3{font-size:18px;font-weight:700;margin-bottom:8px;color:var(--gray-900)}
+.step-card p{font-size:14px;color:var(--gray-500)}
+
+/* Testimonials */
+.testimonials{background:var(--gray-900);color:#fff}
+.testimonial-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.testimonial-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius-xl);padding:32px}
+.testimonial-card .stars{margin-bottom:16px;font-size:18px}
+.testimonial-card p{font-size:15px;line-height:1.7;opacity:.9;margin-bottom:20px;font-style:italic}
+.testimonial-author{display:flex;align-items:center;gap:12px}
+.testimonial-avatar{width:44px;height:44px;border-radius:50%;background:var(--green-600);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700}
+.testimonial-name{font-weight:600}
+.testimonial-title{font-size:13px;opacity:.6}
+
+/* CTA Banner */
+.cta-banner{background:linear-gradient(135deg,var(--green-600),var(--green-800));color:#fff;padding:80px 0;text-align:center}
+.cta-banner h2{font-size:clamp(24px,4vw,40px);font-weight:800;margin-bottom:16px}
+.cta-banner p{font-size:18px;opacity:.9;margin-bottom:32px;max-width:600px;margin-left:auto;margin-right:auto}
+
+/* Features Banner */
+.features-banner{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:48px 0}
+.feature-item{text-align:center;padding:24px}
+.feature-item .f-icon{font-size:36px;margin-bottom:12px}
+.feature-item h4{font-weight:700;margin-bottom:4px;font-size:14px}
+.feature-item p{font-size:13px;color:var(--gray-500)}
+
+/* Shop Page */
+.shop-hero{background:linear-gradient(135deg,var(--green-800),var(--green-600));color:#fff;padding:48px 0;text-align:center}
+.shop-hero h1{font-size:36px;font-weight:800;margin-bottom:8px}
+.shop-layout{display:grid;grid-template-columns:260px 1fr;gap:32px;padding:40px 0}
+.shop-sidebar{position:sticky;top:140px;align-self:start}
+.filter-group{margin-bottom:28px}
+.filter-group h3{font-size:14px;font-weight:700;color:var(--gray-900);margin-bottom:12px;text-transform:uppercase;letter-spacing:.5px}
+.filter-group label{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:14px;color:var(--gray-600);cursor:pointer}
+.filter-group input[type="checkbox"]{accent-color:var(--green-600);width:16px;height:16px}
+.filter-group input[type="range"]{width:100%;accent-color:var(--green-600)}
+.price-range-labels{display:flex;justify-content:space-between;font-size:13px;color:var(--gray-500);margin-top:4px}
+.shop-toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px}
+.shop-toolbar .result-count{font-size:14px;color:var(--gray-500)}
+.shop-toolbar .sort-select{padding:8px 12px;border:1px solid var(--gray-200);border-radius:var(--radius);font-size:14px;color:var(--gray-700);outline:none}
+.shop-toolbar .sort-select:focus{border-color:var(--green-500)}
+.category-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.chip{padding:8px 16px;border-radius:var(--radius-full);font-size:13px;font-weight:600;border:1px solid var(--gray-200);color:var(--gray-600);cursor:pointer;transition:all .2s}
+.chip:hover,.chip.active{background:var(--green-600);color:#fff;border-color:var(--green-600)}
+.no-results{text-align:center;padding:80px 20px;color:var(--gray-500)}
+.no-results span{font-size:64px;display:block;margin-bottom:16px}
+
+/* Product Detail */
+.product-detail{padding:40px 0}
+.breadcrumb{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--gray-500);margin-bottom:32px}
+.breadcrumb a{cursor:pointer;transition:color .2s}
+.breadcrumb a:hover{color:var(--green-600)}
+.product-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.product-gallery{background:linear-gradient(135deg,var(--green-50),#f0f9ff);border-radius:var(--radius-xl);padding:60px;text-align:center;font-size:160px;min-height:500px;display:flex;align-items:center;justify-content:center;position:relative}
+.product-gallery .badge{position:absolute;top:20px;left:20px}
+.product-info h1{font-size:32px;font-weight:800;color:var(--gray-900);margin-bottom:8px}
+.product-info .product-meta{display:flex;align-items:center;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.product-info .price-section{margin-bottom:24px}
+.product-info .price-section .price-current{font-size:32px}
+.product-info .desc{color:var(--gray-600);line-height:1.8;margin-bottom:24px}
+.feature-list{list-style:none;margin-bottom:28px}
+.feature-list li{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:14px;color:var(--gray-700)}
+.feature-list li::before{content:'✓';color:var(--green-600);font-weight:700}
+.quantity-selector{display:flex;align-items:center;gap:4px;margin-bottom:24px}
+.quantity-selector label{font-size:14px;font-weight:600;margin-right:12px}
+.quantity-selector button{width:36px;height:36px;border:1px solid var(--gray-200);border-radius:var(--radius);font-size:18px;display:flex;align-items:center;justify-content:center;background:#fff;color:var(--gray-700);transition:all .2s}
+.quantity-selector button:hover{border-color:var(--green-500);color:var(--green-600)}
+.quantity-selector input{width:48px;height:36px;text-align:center;border:1px solid var(--gray-200);border-radius:var(--radius);font-weight:600;font-size:14px}
+.product-actions{display:flex;gap:12px;margin-bottom:24px;flex-wrap:wrap}
+.product-actions .btn{flex:1;min-width:140px}
+.trust-badges{display:flex;gap:24px;padding-top:24px;border-top:1px solid var(--gray-200);flex-wrap:wrap}
+.trust-badge{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--gray-500)}
+.trust-badge span:first-child{font-size:20px}
+
+/* Tabs */
+.tabs{margin-top:64px}
+.tab-headers{display:flex;border-bottom:2px solid var(--gray-200);gap:4px}
+.tab-header{padding:12px 24px;font-weight:600;font-size:15px;color:var(--gray-500);border-bottom:2px solid transparent;margin-bottom:-2px;cursor:pointer;transition:all .2s}
+.tab-header:hover{color:var(--gray-700)}
+.tab-header.active{color:var(--green-600);border-bottom-color:var(--green-600)}
+.tab-content{padding:32px 0}
+.spec-table{width:100%;border-collapse:collapse}
+.spec-table tr:nth-child(even){background:var(--gray-50)}
+.spec-table td{padding:12px 16px;font-size:14px;border-bottom:1px solid var(--gray-100)}
+.spec-table td:first-child{font-weight:600;color:var(--gray-700);width:200px}
+.review-card{padding:24px;border:1px solid var(--gray-200);border-radius:var(--radius-lg);margin-bottom:16px}
+.review-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.review-author{font-weight:600}
+.review-date{font-size:13px;color:var(--gray-400)}
+.review-card p{color:var(--gray-600);line-height:1.7}
+.verified-badge{font-size:12px;color:var(--green-600);font-weight:600}
+
+/* Cart Page */
+.cart-page{padding:40px 0;min-height:60vh}
+.cart-layout{display:grid;grid-template-columns:1fr 380px;gap:32px}
+.cart-items{display:flex;flex-direction:column;gap:16px}
+.cart-item{display:grid;grid-template-columns:100px 1fr auto;gap:20px;padding:20px;border:1px solid var(--gray-200);border-radius:var(--radius-lg);align-items:center}
+.cart-item-img{background:var(--green-50);border-radius:var(--radius);padding:16px;text-align:center;font-size:48px}
+.cart-item-info h3{font-size:16px;font-weight:700;margin-bottom:4px}
+.cart-item-info .cart-item-cat{font-size:12px;color:var(--green-600);font-weight:600;text-transform:uppercase}
+.cart-item-info .cart-item-price{font-size:18px;font-weight:700;margin-top:8px}
+.cart-item-actions{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.cart-item-actions .remove-btn{color:var(--gray-400);font-size:13px;cursor:pointer;transition:color .2s}
+.cart-item-actions .remove-btn:hover{color:var(--red-500)}
+.cart-summary{background:var(--gray-50);border-radius:var(--radius-xl);padding:32px;align-self:start;position:sticky;top:140px}
+.cart-summary h2{font-size:20px;font-weight:700;margin-bottom:24px}
+.promo-input{display:flex;gap:8px;margin-bottom:24px}
+.promo-input input{flex:1;padding:10px 14px;border:1px solid var(--gray-200);border-radius:var(--radius);font-size:14px;outline:none}
+.promo-input input:focus{border-color:var(--green-500)}
+.summary-row{display:flex;justify-content:space-between;padding:10px 0;font-size:14px;color:var(--gray-600)}
+.summary-row.total{font-size:18px;font-weight:800;color:var(--gray-900);border-top:2px solid var(--gray-200);margin-top:8px;padding-top:16px}
+.free-shipping-bar{background:var(--green-50);border:1px solid var(--green-200);border-radius:var(--radius);padding:12px;margin-bottom:20px;font-size:13px;color:var(--green-700)}
+.free-shipping-progress{height:4px;background:var(--green-200);border-radius:2px;margin-top:8px;overflow:hidden}
+.free-shipping-progress div{height:100%;background:var(--green-600);border-radius:2px;transition:width .5s}
+.empty-cart{text-align:center;padding:80px 20px}
+.empty-cart span{font-size:80px;display:block;margin-bottom:16px}
+.empty-cart h2{font-size:24px;font-weight:700;margin-bottom:8px}
+.empty-cart p{color:var(--gray-500);margin-bottom:24px}
+
+/* Checkout */
+.checkout-page{padding:40px 0;min-height:70vh}
+.checkout-layout{display:grid;grid-template-columns:1fr 400px;gap:40px}
+.checkout-form{background:#fff}
+.form-section{margin-bottom:32px}
+.form-section h3{font-size:18px;font-weight:700;margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid var(--gray-200)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group.full{grid-column:1/-1}
+.form-group label{font-size:13px;font-weight:600;color:var(--gray-700)}
+.form-group input,.form-group select{padding:10px 14px;border:1px solid var(--gray-200);border-radius:var(--radius);font-size:14px;outline:none;transition:border-color .2s}
+.form-group input:focus,.form-group select:focus{border-color:var(--green-500);box-shadow:0 0 0 3px rgba(34,197,94,.1)}
+.checkout-steps{display:flex;gap:8px;margin-bottom:32px}
+.checkout-step{flex:1;text-align:center;padding:12px;background:var(--gray-100);border-radius:var(--radius);font-size:14px;font-weight:600;color:var(--gray-400)}
+.checkout-step.active{background:var(--green-600);color:#fff}
+.checkout-step.done{background:var(--green-100);color:var(--green-700)}
+.payment-methods{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.payment-method{padding:16px;border:2px solid var(--gray-200);border-radius:var(--radius-lg);cursor:pointer;text-align:center;font-size:14px;font-weight:600;transition:all .2s}
+.payment-method:hover,.payment-method.active{border-color:var(--green-600);background:var(--green-50)}
+
+/* Order Confirmation */
+.order-confirmation{text-align:center;padding:80px 20px;max-width:600px;margin:0 auto}
+.order-confirmation .check-icon{width:80px;height:80px;background:var(--green-100);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:40px;margin:0 auto 24px}
+.order-confirmation h1{font-size:32px;font-weight:800;margin-bottom:8px}
+.order-confirmation .order-number{font-size:14px;color:var(--gray-500);margin-bottom:32px}
+.order-timeline{text-align:left;max-width:400px;margin:32px auto}
+.timeline-item{display:flex;gap:16px;padding-bottom:24px;position:relative}
+.timeline-item:not(:last-child)::after{content:'';position:absolute;left:15px;top:32px;bottom:0;width:2px;background:var(--gray-200)}
+.timeline-dot{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.timeline-dot.done{background:var(--green-100);color:var(--green-600)}
+.timeline-dot.pending{background:var(--gray-100);color:var(--gray-400)}
+.timeline-info h4{font-weight:600;font-size:14px}
+.timeline-info p{font-size:13px;color:var(--gray-500)}
+
+/* Wishlist */
+.wishlist-page{padding:40px 0;min-height:60vh}
+
+/* About */
+.about-hero{background:linear-gradient(135deg,var(--green-800),var(--green-600));color:#fff;padding:80px 0;text-align:center}
+.about-hero h1{font-size:42px;font-weight:800;margin-bottom:16px}
+.about-hero p{font-size:18px;opacity:.9;max-width:600px;margin:0 auto}
+.about-section{padding:64px 0}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.about-text h2{font-size:28px;font-weight:800;margin-bottom:16px}
+.about-text p{color:var(--gray-600);line-height:1.8;margin-bottom:16px}
+.about-image{font-size:120px;text-align:center;background:var(--green-50);border-radius:var(--radius-xl);padding:60px}
+.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.value-card{text-align:center;padding:32px 24px;border:1px solid var(--gray-200);border-radius:var(--radius-xl);transition:all .3s}
+.value-card:hover{border-color:var(--green-300);box-shadow:var(--shadow-lg)}
+.value-card .v-icon{font-size:40px;margin-bottom:12px}
+.value-card h3{font-weight:700;margin-bottom:8px}
+.value-card p{font-size:14px;color:var(--gray-500)}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.team-card{text-align:center;padding:24px}
+.team-card .avatar{width:80px;height:80px;border-radius:50%;background:var(--green-100);display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 12px}
+.team-card h4{font-weight:700;margin-bottom:2px}
+.team-card p{font-size:13px;color:var(--green-600);font-weight:600}
+
+/* Contact */
+.contact-page{padding:60px 0}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.contact-form h2{font-size:28px;font-weight:800;margin-bottom:24px}
+.contact-info{background:var(--green-50);border-radius:var(--radius-xl);padding:40px}
+.contact-info h2{font-size:28px;font-weight:800;margin-bottom:24px}
+.contact-info-item{display:flex;gap:16px;margin-bottom:24px}
+.contact-info-item .ci-icon{font-size:24px;width:48px;height:48px;background:#fff;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.contact-info-item h4{font-weight:700;margin-bottom:2px;font-size:14px}
+.contact-info-item p{font-size:14px;color:var(--gray-600)}
+.faq-section{padding:64px 0}
+.faq-item{border:1px solid var(--gray-200);border-radius:var(--radius-lg);margin-bottom:12px;overflow:hidden}
+.faq-question{padding:16px 20px;font-weight:600;font-size:15px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:background .2s}
+.faq-question:hover{background:var(--gray-50)}
+.faq-answer{padding:0 20px 16px;font-size:14px;color:var(--gray-600);line-height:1.7;display:none}
+.faq-item.open .faq-answer{display:block}
+.faq-item.open .faq-question{background:var(--green-50);color:var(--green-700)}
+
+/* Footer */
+.footer{background:var(--gray-900);color:var(--gray-300);padding:64px 0 0}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px}
+.footer-brand .logo{color:var(--green-400);margin-bottom:16px;font-size:20px}
+.footer-brand p{font-size:14px;line-height:1.7;opacity:.8;margin-bottom:20px}
+.footer-social{display:flex;gap:12px}
+.footer-social a{width:36px;height:36px;border-radius:var(--radius);background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:16px;transition:all .2s}
+.footer-social a:hover{background:var(--green-600);transform:translateY(-2px)}
+.footer h4{font-weight:700;margin-bottom:16px;color:#fff;font-size:14px;text-transform:uppercase;letter-spacing:.5px}
+.footer ul{list-style:none}
+.footer ul li{margin-bottom:10px}
+.footer ul a{font-size:14px;opacity:.7;transition:all .2s;cursor:pointer}
+.footer ul a:hover{opacity:1;color:var(--green-400)}
+.newsletter-input{display:flex;gap:8px;margin-top:12px}
+.newsletter-input input{flex:1;padding:10px 14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:var(--radius);color:#fff;font-size:14px;outline:none}
+.newsletter-input input::placeholder{color:var(--gray-500)}
+.newsletter-input button{padding:10px 16px;background:var(--green-600);color:#fff;border-radius:var(--radius);font-weight:600;font-size:14px}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding:24px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.footer-bottom p{font-size:13px;opacity:.6}
+.payment-icons{display:flex;gap:8px}
+.payment-icons span{background:rgba(255,255,255,.1);padding:6px 12px;border-radius:var(--radius);font-size:12px;font-weight:600}
+
+/* Toast */
+.toast-container{position:fixed;top:100px;right:20px;z-index:3000;display:flex;flex-direction:column;gap:8px}
+.toast{padding:14px 20px;border-radius:var(--radius-lg);background:#fff;box-shadow:var(--shadow-xl);font-size:14px;font-weight:500;display:flex;align-items:center;gap:10px;animation:slideIn .3s ease;min-width:280px;border-left:4px solid var(--green-600)}
+.toast.error{border-left-color:var(--red-500)}
+@keyframes slideIn{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
+
+/* Responsive */
+@media(max-width:1024px){
+  .shop-layout{grid-template-columns:1fr}
+  .shop-sidebar{display:none}
+  .product-detail-grid{grid-template-columns:1fr}
+  .cart-layout{grid-template-columns:1fr}
+  .checkout-layout{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .about-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  .nav{display:none}
+  .mobile-menu-btn{display:flex}
+  .search-box{width:160px}
+  .hero{padding:48px 0;min-height:auto}
+  .hero-stats{gap:20px}
+  .hero-stats strong{font-size:22px}
+  .stats-bar .container{grid-template-columns:1fr 1fr}
+  .steps-grid{grid-template-columns:1fr}
+  .testimonial-grid{grid-template-columns:1fr}
+  .features-banner{grid-template-columns:1fr 1fr}
+  .products-grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+  .values-grid{grid-template-columns:1fr}
+  .team-grid{grid-template-columns:1fr 1fr}
+  .cart-item{grid-template-columns:80px 1fr}
+  .cart-item-actions{grid-column:1/-1}
+  .form-row{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .tab-headers{overflow-x:auto}
+  .hero-image{display:none}
+}
+@media(max-width:480px){
+  .search-box{display:none}
+  .header-actions{gap:8px}
+  .hero h1{font-size:28px}
+  .hero-actions{flex-direction:column}
+  .hero-actions .btn{width:100%}
+  .products-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div id="app"></div>
+
+<script>
+// ============================
+// DATA
+// ============================
+const products = [
+  {id:1,name:"AlgaeAir Home Pro",category:"Home",price:299.99,oldPrice:399.99,emoji:"🌿",rating:4.8,reviews:342,badge:"Best Seller",description:"Our flagship home air purifier powered by living algae cultures. Covers up to 800 sq ft with whisper-quiet operation.",features:["800 sq ft coverage","Whisper-quiet operation","Smart WiFi connectivity","Auto air quality sensing","HEPA + Algae dual filtration","Energy Star certified"],specs:{Dimensions:"14 x 14 x 24 inches",Weight:"18 lbs",Coverage:"800 sq ft",Noise:"22-45 dB","Filter Life":"12 months","Power":"45W",Connectivity:"WiFi, Bluetooth",Color:"Arctic White"}},
+  {id:2,name:"AlgaeAir Compact",category:"Personal",price:149.99,oldPrice:199.99,emoji:"🪴",rating:4.6,reviews:218,badge:"Popular",description:"Perfect for desks, bedrooms, and small spaces. Compact design with powerful algae-based purification.",features:["200 sq ft coverage","USB-C powered","Compact desk design","LED air quality indicator","Replaceable algae cartridge","Silent mode"],specs:{Dimensions:"6 x 6 x 10 inches",Weight:"4 lbs",Coverage:"200 sq ft",Noise:"18-32 dB","Filter Life":"6 months","Power":"12W (USB-C)",Color:"Moss Green / Cloud White"}},
+  {id:3,name:"AlgaeAir Auto",category:"Automotive",price:89.99,oldPrice:129.99,emoji:"🚗",rating:4.5,reviews:156,badge:"New",description:"Breathe clean air on every drive. Designed specifically for vehicles with 12V power adapter.",features:["Car-optimized design","12V adapter included","Removes exhaust pollutants","Compact cup-holder fit","Auto on/off with ignition","Fresh scent options"],specs:{Dimensions:"3.5 x 3.5 x 7 inches",Weight:"1.2 lbs",Coverage:"Car interior","Power":"12V DC","Filter Life":"4 months",Mounting:"Cup holder"}},
+  {id:4,name:"AlgaeAir Commercial",category:"Commercial",price:899.99,oldPrice:1199.99,emoji:"🏢",rating:4.9,reviews:89,badge:"Premium",description:"Industrial-grade algae purification for offices, restaurants, and commercial spaces up to 3000 sq ft.",features:["3000 sq ft coverage","Commercial grade CADR","IoT fleet management","Automatic maintenance alerts","Medical-grade filtration","Carbon neutral operation"],specs:{Dimensions:"24 x 24 x 48 inches",Weight:"65 lbs",Coverage:"3000 sq ft",Noise:"35-55 dB","Filter Life":"18 months","Power":"120W",Connectivity:"WiFi, Ethernet, BLE"}},
+  {id:5,name:"AlgaeAir Garden",category:"Outdoor",price:449.99,oldPrice:549.99,emoji:"🌱",rating:4.7,reviews:127,badge:"Eco Pick",description:"Weather-resistant outdoor purifier for patios, gardens, and outdoor living spaces.",features:["Outdoor weather-resistant","Solar panel compatible","2000 sq ft outdoor range","UV-resistant housing","Rain-proof IP65 rated","Natural aesthetic design"],specs:{Dimensions:"18 x 18 x 36 inches",Weight:"35 lbs",Coverage:"2000 sq ft outdoor",Noise:"28-42 dB","Filter Life":"12 months","Power":"60W / Solar",Rating:"IP65"}},
+  {id:6,name:"AlgaeAir Mini",category:"Personal",price:59.99,oldPrice:79.99,emoji:"💨",rating:4.4,reviews:394,badge:"Value",description:"Ultra-portable personal air purifier. Take clean air with you wherever you go.",features:["Personal space purification","Rechargeable battery","8-hour battery life","Wearable clip design","USB-C charging","Travel-friendly"],specs:{Dimensions:"3 x 3 x 5 inches",Weight:"0.5 lbs",Coverage:"Personal space (6 ft)",Battery:"8 hours","Charge Time":"2 hours",Color:"5 colors available"}},
+  {id:7,name:"AlgaeAir Tower",category:"Home",price:549.99,oldPrice:699.99,emoji:"🗼",rating:4.8,reviews:203,badge:"Top Rated",description:"Premium tower design for large living spaces. Features advanced algae bio-reactor technology.",features:["1500 sq ft coverage","360° air intake","Advanced bio-reactor","Touch display panel","Voice assistant compatible","Sleep mode with night light"],specs:{Dimensions:"12 x 12 x 42 inches",Weight:"28 lbs",Coverage:"1500 sq ft",Noise:"20-48 dB","Filter Life":"12 months","Power":"65W",Connectivity:"WiFi, Alexa, Google Home"}},
+  {id:8,name:"AlgaeAir Replacement Cartridge 3-Pack",category:"Accessories",price:49.99,oldPrice:null,emoji:"🔄",rating:4.9,reviews:567,badge:null,description:"Genuine AlgaeAir replacement algae cartridges. Compatible with Home Pro and Tower models.",features:["3 cartridges included","12-month lifespan each","Pre-cultured live algae","Easy snap-in installation","Biodegradable housing","Freshness sealed"],specs:{Compatibility:"Home Pro, Tower","Lifespan":"12 months each",Contents:"3 cartridges","Material":"Biodegradable bioplastic",Storage:"Cool, dry place","Shelf Life":"24 months sealed"}},
+  {id:9,name:"AlgaeAir Smart Monitor",category:"Accessories",price:79.99,oldPrice:99.99,emoji:"📊",rating:4.6,reviews:145,badge:"Smart",description:"Standalone air quality monitor with detailed analytics. Pairs with any AlgaeAir purifier.",features:["PM2.5, CO2, VOC sensors","7-day air quality history","Mobile app dashboard","Temperature & humidity","E-ink always-on display","Long battery life"],specs:{Dimensions:"3 x 3 x 4 inches",Weight:"0.3 lbs",Sensors:"PM2.5, CO2, VOC, Temp, Humidity",Display:"E-ink 2.1 inch",Battery:"30 days",Connectivity:"WiFi, Bluetooth"}}
+];
+
+const reviews = [
+  {id:1,productId:1,author:"Sarah M.",rating:5,date:"2024-12-15",text:"Absolutely love my AlgaeAir Home Pro! The air quality in my living room has improved dramatically. My allergies are so much better now.",verified:true},
+  {id:2,productId:1,author:"James K.",rating:4,date:"2024-11-28",text:"Great product overall. The algae technology is fascinating and it really works. Only wish it came in more colors.",verified:true},
+  {id:3,productId:1,author:"Maria L.",rating:5,date:"2024-12-01",text:"Best air purifier I've ever owned. The fact that it uses living algae to clean the air is incredible. Super quiet too!",verified:true},
+  {id:4,productId:2,author:"David R.",rating:5,date:"2024-12-10",text:"Perfect for my desk at work. Compact, quiet, and I can tell the air around me is cleaner. Great value!",verified:true},
+  {id:5,productId:4,author:"Tech Corp",rating:5,date:"2024-11-20",text:"We installed 12 units across our office floors. The air quality improvement is measurable and our employees love them.",verified:true},
+  {id:6,productId:7,author:"Emily W.",rating:5,date:"2024-12-08",text:"The tower design is stunning and the 360° intake really makes a difference. Our whole living room feels fresher.",verified:true},
+  {id:7,productId:6,author:"Alex T.",rating:4,date:"2024-12-05",text:"Love taking this everywhere. Battery life is great and it's so portable. Wish it was a bit more powerful though.",verified:false},
+  {id:8,productId:5,author:"Garden Enthusiast",rating:5,date:"2024-11-15",text:"Using this on our patio has been amazing. The solar panel option is a great touch for outdoor use.",verified:true}
+];
+
+const categories = ["All","Home","Personal","Automotive","Commercial","Outdoor","Accessories"];
+const promos = {BREATHE20:20,ALGAE10:10,FRESH15:15,WELCOME25:25};
+
+// ============================
+// STATE
+// ============================
+let state = {
+  page: 'home',
+  selectedProduct: null,
+  cart: JSON.parse(localStorage.getItem('algae-cart') || '[]'),
+  wishlist: JSON.parse(localStorage.getItem('algae-wishlist') || '[]'),
+  search: '',
+  shopCategory: 'All',
+  shopSort: 'featured',
+  shopPriceMax: 1200,
+  toasts: [],
+  checkoutStep: 1,
+  orderPlaced: false,
+  orderNumber: '',
+  mobileMenuOpen: false,
+  openFaq: null,
+  activeTab: 'description',
+  qty: 1,
+  promoCode: '',
+  promoDiscount: 0,
+  contactSent: false,
+  newsletterSent: false,
+};
+
+function saveState(){
+  localStorage.setItem('algae-cart',JSON.stringify(state.cart));
+  localStorage.setItem('algae-wishlist',JSON.stringify(state.wishlist));
+}
+
+function navigate(page, productId){
+  state.page = page;
+  state.selectedProduct = productId ? products.find(p=>p.id===productId) : null;
+  state.qty = 1;
+  state.activeTab = 'description';
+  state.mobileMenuOpen = false;
+  window.scrollTo(0,0);
+  render();
+}
+
+function addToast(msg, isError){
+  const id = Date.now();
+  state.toasts.push({id, msg, isError});
+  render();
+  setTimeout(()=>{state.toasts=state.toasts.filter(t=>t.id!==id);render()},3000);
+}
+
+function addToCart(product, qty=1){
+  const existing = state.cart.find(c=>c.id===product.id);
+  if(existing) existing.qty += qty;
+  else state.cart.push({...product, qty});
+  saveState();
+  addToast(`✅ ${product.name} added to cart!`);
+}
+
+function removeFromCart(id){
+  const item = state.cart.find(c=>c.id===id);
+  state.cart = state.cart.filter(c=>c.id!==id);
+  saveState();
+  if(item) addToast(`🗑️ ${item.name} removed from cart`);
+  else render();
+}
+
+function updateCartQty(id, delta){
+  const item = state.cart.find(c=>c.id===id);
+  if(item){
+    item.qty = Math.max(1, item.qty+delta);
+    saveState();
+    render();
+  }
+}
+
+function toggleWishlist(product){
+  const idx = state.wishlist.findIndex(w=>w.id===product.id);
+  if(idx>-1){state.wishlist.splice(idx,1);addToast(`💔 Removed from wishlist`);}
+  else{state.wishlist.push(product);addToast(`❤️ Added to wishlist!`);}
+  saveState();
+}
+
+function isInWishlist(id){return state.wishlist.some(w=>w.id===id)}
+
+function getCartTotal(){return state.cart.reduce((s,c)=>s+c.price*c.qty,0)}
+function getCartCount(){return state.cart.reduce((s,c)=>s+c.qty,0)}
+function getStars(r){return '★'.repeat(Math.floor(r))+'☆'.repeat(5-Math.floor(r))}
+function getDiscount(p){return p.oldPrice?Math.round((1-p.price/p.oldPrice)*100):0}
+
+function applyPromo(){
+  const code = state.promoCode.toUpperCase().trim();
+  if(promos[code]){state.promoDiscount=promos[code];addToast(`🎉 ${promos[code]}% discount applied!`);}
+  else{state.promoDiscount=0;addToast('❌ Invalid promo code',true);}
+  render();
+}
+
+// ============================
+// COMPONENTS
+// ============================
+function renderHeader(){
+  const count = getCartCount();
+  const wCount = state.wishlist.length;
+  return `
+    <div class="header-top">🌿 Free shipping on orders over $100 | Use code <strong>BREATHE20</strong> for 20% off</div>
+    <header class="header" id="mainHeader">
+      <div class="header-main">
+        <div class="logo" onclick="navigate('home')"><span>🌿</span> AlgaeAir</div>
+        <nav class="nav">
+          <a onclick="navigate('home')" class="${state.page==='home'?'active':''}">Home</a>
+          <a onclick="navigate('shop')" class="${state.page==='shop'?'active':''}">Shop</a>
+          <a onclick="navigate('about')" class="${state.page==='about'?'active':''}">About</a>
+          <a onclick="navigate('contact')" class="${state.page==='contact'?'active':''}">Contact</a>
+        </nav>
+        <div class="header-actions">
+          <div class="search-box">
+            <span>🔍</span>
+            <input type="text" placeholder="Search products..." value="${state.search}" oninput="state.search=this.value;if(state.page!=='shop'){navigate('shop');}else{render();}" />
+          </div>
+          <button class="icon-btn" onclick="navigate('wishlist')" title="Wishlist">♡${wCount?`<span class="count">${wCount}</span>`:''}</button>
+          <button class="icon-btn" onclick="navigate('cart')" title="Cart">🛒${count?`<span class="count">${count}</span>`:''}</button>
+          <button class="mobile-menu-btn" onclick="state.mobileMenuOpen=true;render()">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+    ${state.mobileMenuOpen?`
+    <div class="mobile-nav" onclick="if(event.target===this){state.mobileMenuOpen=false;render();}">
+      <div class="mobile-nav-content">
+        <button class="close-btn" onclick="state.mobileMenuOpen=false;render()">✕</button>
+        <nav>
+          <a onclick="navigate('home')">🏠 Home</a>
+          <a onclick="navigate('shop')">🛍️ Shop</a>
+          <a onclick="navigate('about')">ℹ️ About</a>
+          <a onclick="navigate('contact')">📧 Contact</a>
+          <a onclick="navigate('wishlist')">♡ Wishlist (${wCount})</a>
+          <a onclick="navigate('cart')">🛒 Cart (${count})</a>
+        </nav>
+      </div>
+    </div>`:''}`;
+}
+
+function renderProductCard(p){
+  const disc = getDiscount(p);
+  return `
+    <div class="product-card">
+      <div class="product-card-img">
+        <div class="product-card-badges">
+          ${p.badge?`<span class="badge badge-green">${p.badge}</span>`:''}
+          ${disc?`<span class="badge badge-red">-${disc}%</span>`:''}
+        </div>
+        <button class="product-card-wishlist ${isInWishlist(p.id)?'active':''}" onclick="event.stopPropagation();toggleWishlist(products.find(x=>x.id===${p.id}))">
+          ${isInWishlist(p.id)?'❤️':'🤍'}
+        </button>
+        ${p.emoji}
+      </div>
+      <div class="product-card-body">
+        <div class="product-card-category">${p.category}</div>
+        <div class="product-card-title" onclick="navigate('product',${p.id})">${p.name}</div>
+        <div class="product-card-rating">
+          <span class="stars">${getStars(p.rating)}</span>
+          <span class="rating-count">${p.rating} (${p.reviews})</span>
+        </div>
+        <div class="product-card-features">
+          ${p.features.slice(0,3).map(f=>`<span>${f}</span>`).join('')}
+        </div>
+        <div class="product-card-price">
+          <span class="price-current">$${p.price.toFixed(2)}</span>
+          ${p.oldPrice?`<span class="price-old">$${p.oldPrice.toFixed(2)}</span>`:''}
+          ${disc?`<span class="price-discount">Save ${disc}%</span>`:''}
+        </div>
+        <div class="product-card-footer">
+          <button class="btn btn-primary btn-sm" onclick="addToCart(products.find(x=>x.id===${p.id}))">Add to Cart</button>
+          <button class="btn btn-secondary btn-sm" onclick="navigate('product',${p.id})">Details</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderFooter(){
+  return `
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <div class="logo"><span>🌿</span> AlgaeAir</div>
+            <p>Revolutionizing air purification with living algae technology. Breathe cleaner, live greener.</p>
+            <div class="footer-social">
+              <a href="#" title="Facebook">f</a>
+              <a href="#" title="Twitter">𝕏</a>
+              <a href="#" title="Instagram">📷</a>
+              <a href="#" title="YouTube">▶</a>
+            </div>
+          </div>
+          <div>
+            <h4>Shop</h4>
+            <ul>
+              <li><a onclick="state.shopCategory='Home';navigate('shop')">Home Purifiers</a></li>
+              <li><a onclick="state.shopCategory='Personal';navigate('shop')">Personal</a></li>
+              <li><a onclick="state.shopCategory='Commercial';navigate('shop')">Commercial</a></li>
+              <li><a onclick="state.shopCategory='Accessories';navigate('shop')">Accessories</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Company</h4>
+            <ul>
+              <li><a onclick="navigate('about')">About Us</a></li>
+              <li><a onclick="navigate('contact')">Contact</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Press</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Newsletter</h4>
+            <p style="font-size:14px;opacity:.7;margin-bottom:8px">Get 10% off your first order</p>
+            <div class="newsletter-input">
+              <input type="email" placeholder="Your email" id="nlEmail" />
+              <button onclick="if(document.getElementById('nlEmail').value){state.newsletterSent=true;addToast('🎉 Subscribed! Check your email for 10% off code.');document.getElementById('nlEmail').value='';}">→</button>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2024 AlgaeAir Inc. All rights reserved.</p>
+          <div class="payment-icons">
+            <span>VISA</span><span>MC</span><span>AMEX</span><span>PayPal</span><span>Apple Pay</span>
+          </div>
+        </div>
+      </div>
+    </footer>`;
+}
+
+function renderToasts(){
+  if(!state.toasts.length) return '';
+  return `<div class="toast-container">${state.toasts.map(t=>`<div class="toast ${t.isError?'error':''}">${t.msg}</div>`).join('')}</div>`;
+}
+
+// ============================
+// PAGES
+// ============================
+function renderHome(){
+  const featured = products.filter(p=>['Best Seller','Top Rated','Popular'].includes(p.badge));
+  const newArrivals = products.filter(p=>p.badge==='New'||p.badge==='Smart');
+  return `
+    <section class="hero">
+      <div class="hero-float"></div><div class="hero-float"></div><div class="hero-float"></div>
+      <div class="hero-image">🌿</div>
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-badge">🧬 Powered by Living Algae Technology</div>
+          <h1>Breathe Cleaner with <em>Nature's Own</em> Air Purifier</h1>
+          <p>Revolutionary air purification using living microalgae cultures. Our bio-purifiers absorb CO₂, remove pollutants, and release fresh oxygen — just like a forest in your home.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" onclick="navigate('shop')" style="background:#fff;color:var(--green-800)">Shop Now →</button>
+            <button class="btn btn-lg" onclick="navigate('about')" style="border:2px solid rgba(255,255,255,.4);color:#fff">Learn More</button>
+          </div>
+          <div class="hero-stats">
+            <div><strong>50K+</strong><span>Happy Customers</span></div>
+            <div><strong>98%</strong><span>Satisfaction Rate</span></div>
+            <div><strong>40%</strong><span>More Oxygen</span></div>
+            <div><strong>24/7</strong><span>Purification</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-bar">
+      <div class="container">
+        <div><div class="stat-icon">🚚</div><div class="stat-value">Free</div><div class="stat-label">Shipping over $100</div></div>
+        <div><div class="stat-icon">🔄</div><div class="stat-value">30-Day</div><div class="stat-label">Money Back Guarantee</div></div>
+        <div><div class="stat-icon">🛡️</div><div class="stat-value">2-Year</div><div class="stat-label">Warranty Included</div></div>
+        <div><div class="stat-icon">🌱</div><div class="stat-value">100%</div><div class="stat-label">Carbon Neutral</div></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Featured Products</h2>
+          <p class="section-sub" style="margin:0 auto">Our most popular algae air purifiers, loved by thousands</p>
+        </div>
+        <div class="products-grid">${featured.map(renderProductCard).join('')}</div>
+      </div>
+    </section>
+
+    <section class="section how-it-works">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">How It Works</h2>
+          <p class="section-sub" style="margin:0 auto">Nature-inspired technology in 3 simple steps</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card"><div class="step-number">1</div><div class="step-icon">💨</div><h3>Air Intake</h3><p>Polluted air is drawn through our advanced intake system, capturing PM2.5, VOCs, and allergens.</p></div>
+          <div class="step-card"><div class="step-number">2</div><div class="step-icon">🧬</div><h3>Algae Bio-filtration</h3><p>Living microalgae cultures absorb CO₂ and pollutants through natural photosynthesis.</p></div>
+          <div class="step-card"><div class="step-number">3</div><div class="step-icon">🌬️</div><h3>Clean Air Output</h3><p>Fresh, oxygen-rich air is released back. Up to 40% more oxygen than traditional purifiers.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">New Arrivals</h2>
+          <p class="section-sub" style="margin:0 auto">Check out the latest additions to our lineup</p>
+        </div>
+        <div class="products-grid">${newArrivals.map(renderProductCard).join('')}</div>
+        <div style="text-align:center;margin-top:40px">
+          <button class="btn btn-primary btn-lg" onclick="navigate('shop')">View All Products →</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section testimonials">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" style="color:#fff">What Our Customers Say</h2>
+          <p class="section-sub" style="color:var(--gray-400);margin:0 auto">Join thousands of happy AlgaeAir users</p>
+        </div>
+        <div class="testimonial-grid">
+          ${reviews.slice(0,3).map(r=>`
+            <div class="testimonial-card">
+              <div class="stars">${getStars(r.rating)}</div>
+              <p>"${r.text}"</p>
+              <div class="testimonial-author">
+                <div class="testimonial-avatar">${r.author[0]}</div>
+                <div><div class="testimonial-name">${r.author}</div><div class="testimonial-title">${r.verified?'✓ Verified Buyer':'Customer'}</div></div>
+              </div>
+            </div>`).join('')}
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-banner">
+      <div class="container">
+        <h2>Ready to Breathe Cleaner?</h2>
+        <p>Join 50,000+ customers who have transformed their air quality with AlgaeAir technology.</p>
+        <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+          <button class="btn btn-lg" style="background:#fff;color:var(--green-800)" onclick="navigate('shop')">Shop Now</button>
+          <button class="btn btn-lg" style="border:2px solid rgba(255,255,255,.4);color:#fff" onclick="navigate('contact')">Contact Us</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="features-banner">
+        <div class="feature-item"><div class="f-icon">🌿</div><h4>Living Technology</h4><p>Real algae cultures purify your air naturally</p></div>
+        <div class="feature-item"><div class="f-icon">⚡</div><h4>Energy Efficient</h4><p>Uses 60% less energy than traditional purifiers</p></div>
+        <div class="feature-item"><div class="f-icon">🔇</div><h4>Ultra Quiet</h4><p>Whisper-quiet operation as low as 18 dB</p></div>
+        <div class="feature-item"><div class="f-icon">♻️</div><h4>Sustainable</h4><p>100% carbon neutral and eco-friendly</p></div>
+      </div>
+    </div>`;
+}
+
+function renderShop(){
+  let filtered = [...products];
+  if(state.search){const s=state.search.toLowerCase();filtered=filtered.filter(p=>p.name.toLowerCase().includes(s)||p.category.toLowerCase().includes(s)||p.description.toLowerCase().includes(s));}
+  if(state.shopCategory!=='All') filtered=filtered.filter(p=>p.category===state.shopCategory);
+  filtered=filtered.filter(p=>p.price<=state.shopPriceMax);
+  switch(state.shopSort){
+    case'price-low':filtered.sort((a,b)=>a.price-b.price);break;
+    case'price-high':filtered.sort((a,b)=>b.price-a.price);break;
+    case'rating':filtered.sort((a,b)=>b.rating-a.rating);break;
+    case'reviews':filtered.sort((a,b)=>b.reviews-a.reviews);break;
+    case'newest':filtered.sort((a,b)=>b.id-a.id);break;
+  }
+  return `
+    <div class="shop-hero"><div class="container"><h1>Shop All Products</h1><p>Discover our full range of algae-powered air purification solutions</p></div></div>
+    <div class="container">
+      <div class="shop-layout">
+        <aside class="shop-sidebar">
+          <div class="filter-group">
+            <h3>Categories</h3>
+            ${categories.map(c=>`<label><input type="checkbox" ${state.shopCategory===c?'checked':''} onchange="state.shopCategory='${c}';render()"> ${c} ${c==='All'?`(${products.length})`:`(${products.filter(p=>p.category===c).length})`}</label>`).join('')}
+          </div>
+          <div class="filter-group">
+            <h3>Price Range</h3>
+            <input type="range" min="0" max="1200" value="${state.shopPriceMax}" oninput="state.shopPriceMax=Number(this.value);render()">
+            <div class="price-range-labels"><span>$0</span><span>$${state.shopPriceMax}</span></div>
+          </div>
+          <div class="filter-group">
+            <h3>Rating</h3>
+            <label><input type="checkbox"> ★★★★★ (4.5+)</label>
+            <label><input type="checkbox"> ★★★★☆ (4.0+)</label>
+            <label><input type="checkbox"> ★★★☆☆ (3.0+)</label>
+          </div>
+        </aside>
+        <div>
+          <div class="category-chips">
+            ${categories.map(c=>`<button class="chip ${state.shopCategory===c?'active':''}" onclick="state.shopCategory='${c}';render()">${c}</button>`).join('')}
+          </div>
+          <div class="shop-toolbar">
+            <span class="result-count">Showing ${filtered.length} product${filtered.length!==1?'s':''}</span>
+            <select class="sort-select" onchange="state.shopSort=this.value;render()">
+              <option value="featured" ${state.shopSort==='featured'?'selected':''}>Featured</option>
+              <option value="price-low" ${state.shopSort==='price-low'?'selected':''}>Price: Low to High</option>
+              <option value="price-high" ${state.shopSort==='price-high'?'selected':''}>Price: High to Low</option>
+              <option value="rating" ${state.shopSort==='rating'?'selected':''}>Highest Rated</option>
+              <option value="reviews" ${state.shopSort==='reviews'?'selected':''}>Most Reviews</option>
+              <option value="newest" ${state.shopSort==='newest'?'selected':''}>Newest</option>
+            </select>
+          </div>
+          ${filtered.length?`<div class="products-grid">${filtered.map(renderProductCard).join('')}</div>`:`<div class="no-results"><span>🔍</span><h3>No products found</h3><p>Try adjusting your filters or search terms</p></div>`}
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderProductPage(){
+  const p = state.selectedProduct;
+  if(!p) return '<div class="container" style="padding:80px 20px;text-align:center"><h2>Product not found</h2><button class="btn btn-primary" onclick="navigate(\'shop\')">Back to Shop</button></div>';
+  const pReviews = reviews.filter(r=>r.productId===p.id);
+  const related = products.filter(x=>x.category===p.category&&x.id!==p.id).slice(0,3);
+  const disc = getDiscount(p);
+  return `
+    <div class="container product-detail">
+      <div class="breadcrumb">
+        <a onclick="navigate('home')">Home</a> / <a onclick="navigate('shop')">Shop</a> / <a onclick="state.shopCategory='${p.category}';navigate('shop')">${p.category}</a> / <span>${p.name}</span>
+      </div>
+      <div class="product-detail-grid">
+        <div class="product-gallery">
+          ${p.badge?`<span class="badge badge-green">${p.badge}</span>`:''}
+          ${p.emoji}
+        </div>
+        <div class="product-info">
+          <div style="margin-bottom:8px"><span class="badge badge-green">${p.category}</span></div>
+          <h1>${p.name}</h1>
+          <div class="product-meta">
+            <span class="stars" style="font-size:18px">${getStars(p.rating)}</span>
+            <span style="font-size:14px;color:var(--gray-500)">${p.rating} (${p.reviews} reviews)</span>
+          </div>
+          <div class="price-section product-card-price">
+            <span class="price-current">$${p.price.toFixed(2)}</span>
+            ${p.oldPrice?`<span class="price-old">$${p.oldPrice.toFixed(2)}</span>`:''}
+            ${disc?`<span class="price-discount">Save ${disc}%</span>`:''}
+          </div>
+          <p class="desc">${p.description}</p>
+          <ul class="feature-list">${p.features.map(f=>`<li>${f}</li>`).join('')}</ul>
+          <div class="quantity-selector">
+            <label>Quantity:</label>
+            <button onclick="state.qty=Math.max(1,state.qty-1);render()">−</button>
+            <input type="number" value="${state.qty}" min="1" onchange="state.qty=Math.max(1,parseInt(this.value)||1);render()" readonly>
+            <button onclick="state.qty++;render()">+</button>
+          </div>
+          <div class="product-actions">
+            <button class="btn btn-primary btn-lg" onclick="addToCart(products.find(x=>x.id===${p.id}),state.qty)">🛒 Add to Cart — $${(p.price*state.qty).toFixed(2)}</button>
+            <button class="btn btn-secondary btn-lg" onclick="toggleWishlist(products.find(x=>x.id===${p.id}))">${isInWishlist(p.id)?'❤️ Wishlisted':'🤍 Wishlist'}</button>
+          </div>
+          <button class="btn btn-dark btn-full btn-lg" onclick="addToCart(products.find(x=>x.id===${p.id}),state.qty);navigate('checkout')">⚡ Buy Now</button>
+          <div class="trust-badges">
+            <div class="trust-badge"><span>🚚</span>Free shipping over $100</div>
+            <div class="trust-badge"><span>🔄</span>30-day returns</div>
+            <div class="trust-badge"><span>🛡️</span>2-year warranty</div>
+          </div>
+        </div>
+      </div>
+      <div class="tabs">
+        <div class="tab-headers">
+          <button class="tab-header ${state.activeTab==='description'?'active':''}" onclick="state.activeTab='description';render()">Description</button>
+          <button class="tab-header ${state.activeTab==='specs'?'active':''}" onclick="state.activeTab='specs';render()">Specifications</button>
+          <button class="tab-header ${state.activeTab==='reviews'?'active':''}" onclick="state.activeTab='reviews';render()">Reviews (${pReviews.length})</button>
+        </div>
+        <div class="tab-content">
+          ${state.activeTab==='description'?`
+            <p style="color:var(--gray-600);line-height:1.8;margin-bottom:16px">${p.description}</p>
+            <h3 style="margin:20px 0 12px">Key Features</h3>
+            <ul class="feature-list">${p.features.map(f=>`<li>${f}</li>`).join('')}</ul>
+          `:''}
+          ${state.activeTab==='specs'?`
+            <table class="spec-table">${Object.entries(p.specs).map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('')}</table>
+          `:''}
+          ${state.activeTab==='reviews'?`
+            ${pReviews.length?pReviews.map(r=>`
+              <div class="review-card">
+                <div class="review-header">
+                  <div><span class="review-author">${r.author}</span> ${r.verified?'<span class="verified-badge">✓ Verified Purchase</span>':''}</div>
+                  <span class="review-date">${r.date}</span>
+                </div>
+                <div class="stars" style="margin-bottom:8px">${getStars(r.rating)}</div>
+                <p>${r.text}</p>
+              </div>`).join(''):'<p style="color:var(--gray-500)">No reviews yet for this product.</p>'}
+          `:''}
+        </div>
+      </div>
+      ${related.length?`
+        <div style="margin-top:48px">
+          <h2 class="section-title">Related Products</h2>
+          <div class="products-grid" style="margin-top:24px">${related.map(renderProductCard).join('')}</div>
+        </div>
+      `:''}
+    </div>`;
+}
+
+function renderCart(){
+  if(!state.cart.length) return `
+    <div class="container cart-page">
+      <h1 class="section-title" style="margin-bottom:32px">Shopping Cart</h1>
+      <div class="empty-cart">
+        <span>🛒</span>
+        <h2>Your cart is empty</h2>
+        <p>Looks like you haven't added any algae purifiers yet!</p>
+        <button class="btn btn-primary btn-lg" onclick="navigate('shop')">Start Shopping →</button>
+      </div>
+    </div>`;
+  const subtotal = getCartTotal();
+  const shipping = subtotal >= 100 ? 0 : 9.99;
+  const discountAmt = subtotal * state.promoDiscount / 100;
+  const tax = (subtotal - discountAmt) * 0.08;
+  const total = subtotal - discountAmt + shipping + tax;
+  const freeShipProgress = Math.min(100, (subtotal/100)*100);
+  return `
+    <div class="container cart-page">
+      <h1 class="section-title" style="margin-bottom:32px">Shopping Cart (${getCartCount()} items)</h1>
+      <div class="cart-layout">
+        <div class="cart-items">
+          ${state.cart.map(c=>`
+            <div class="cart-item">
+              <div class="cart-item-img" onclick="navigate('product',${c.id})" style="cursor:pointer">${c.emoji}</div>
+              <div class="cart-item-info">
+                <div class="cart-item-cat">${c.category}</div>
+                <h3 style="cursor:pointer" onclick="navigate('product',${c.id})">${c.name}</h3>
+                <div class="quantity-selector" style="margin:8px 0 0">
+                  <button onclick="updateCartQty(${c.id},-1)">−</button>
+                  <input type="number" value="${c.qty}" readonly style="width:40px">
+                  <button onclick="updateCartQty(${c.id},1)">+</button>
+                </div>
+                <div class="cart-item-price">$${(c.price*c.qty).toFixed(2)}</div>
+              </div>
+              <div class="cart-item-actions">
+                <button class="remove-btn" onclick="removeFromCart(${c.id})">✕ Remove</button>
+                <span style="font-size:13px;color:var(--gray-400)">$${c.price.toFixed(2)} each</span>
+              </div>
+            </div>`).join('')}
+        </div>
+        <div class="cart-summary">
+          <h2>Order Summary</h2>
+          ${subtotal<100?`<div class="free-shipping-bar">🚚 Add $${(100-subtotal).toFixed(2)} more for FREE shipping!<div class="free-shipping-progress"><div style="width:${freeShipProgress}%"></div></div></div>`:`<div class="free-shipping-bar">🎉 You qualify for FREE shipping!</div>`}
+          <div class="promo-input">
+            <input type="text" placeholder="Promo code" value="${state.promoCode}" oninput="state.promoCode=this.value">
+            <button class="btn btn-primary btn-sm" onclick="applyPromo()">Apply</button>
+          </div>
+          <div class="summary-row"><span>Subtotal</span><span>$${subtotal.toFixed(2)}</span></div>
+          ${state.promoDiscount?`<div class="summary-row" style="color:var(--green-600)"><span>Discount (${state.promoDiscount}%)</span><span>-$${discountAmt.toFixed(2)}</span></div>`:''}
+          <div class="summary-row"><span>Shipping</span><span>${shipping?'$'+shipping.toFixed(2):'<span style="color:var(--green-600);font-weight:600">FREE</span>'}</span></div>
+          <div class="summary-row"><span>Tax (8%)</span><span>$${tax.toFixed(2)}</span></div>
+          <div class="summary-row total"><span>Total</span><span>$${total.toFixed(2)}</span></div>
+          <button class="btn btn-primary btn-full btn-lg" style="margin-top:20px" onclick="navigate('checkout')">Proceed to Checkout →</button>
+          <button class="btn btn-secondary btn-full" style="margin-top:8px" onclick="navigate('shop')">Continue Shopping</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderCheckout(){
+  if(state.orderPlaced) return renderOrderConfirmation();
+  if(!state.cart.length){navigate('cart');return '';}
+  const subtotal = getCartTotal();
+  const shipping = subtotal >= 100 ? 0 : 9.99;
+  const discountAmt = subtotal * state.promoDiscount / 100;
+  const tax = (subtotal - discountAmt) * 0.08;
+  const total = subtotal - discountAmt + shipping + tax;
+  return `
+    <div class="container checkout-page">
+      <h1 class="section-title" style="margin-bottom:24px">Checkout</h1>
+      <div class="checkout-steps">
+        <div class="checkout-step ${state.checkoutStep>=1?'active':''} ${state.checkoutStep>1?'done':''}">1. Shipping</div>
+        <div class="checkout-step ${state.checkoutStep>=2?'active':''}">2. Payment</div>
+      </div>
+      <div class="checkout-layout">
+        <div class="checkout-form">
+          ${state.checkoutStep===1?`
+            <div class="form-section">
+              <h3>📦 Shipping Information</h3>
+              <div class="form-row">
+                <div class="form-group"><label>First Name *</label><input type="text" placeholder="John" id="fname"></div>
+                <div class="form-group"><label>Last Name *</label><input type="text" placeholder="Doe" id="lname"></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group full"><label>Email *</label><input type="email" placeholder="john@example.com" id="email"></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group full"><label>Phone</label><input type="tel" placeholder="(555) 123-4567" id="phone"></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group full"><label>Address *</label><input type="text" placeholder="123 Green Street" id="addr"></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label>City *</label><input type="text" placeholder="San Francisco" id="city"></div>
+                <div class="form-group"><label>State *</label><select id="st"><option>California</option><option>New York</option><option>Texas</option><option>Florida</option><option>Illinois</option><option>Other</option></select></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label>ZIP Code *</label><input type="text" placeholder="94105" id="zip"></div>
+                <div class="form-group"><label>Country</label><select><option>United States</option><option>Canada</option><option>United Kingdom</option></select></div>
+              </div>
+            </div>
+            <button class="btn btn-primary btn-lg btn-full" onclick="state.checkoutStep=2;render();window.scrollTo(0,0)">Continue to Payment →</button>
+          `:`
+            <div class="form-section">
+              <h3>💳 Payment Method</h3>
+              <div class="payment-methods">
+                <div class="payment-method active" onclick="this.parentElement.querySelectorAll('.payment-method').forEach(e=>e.classList.remove('active'));this.classList.add('active')">💳 Credit Card</div>
+                <div class="payment-method" onclick="this.parentElement.querySelectorAll('.payment-method').forEach(e=>e.classList.remove('active'));this.classList.add('active')">📱 PayPal</div>
+                <div class="payment-method" onclick="this.parentElement.querySelectorAll('.payment-method').forEach(e=>e.classList.remove('active'));this.classList.add('active')"> Apple Pay</div>
+                <div class="payment-method" onclick="this.parentElement.querySelectorAll('.payment-method').forEach(e=>e.classList.remove('active'));this.classList.add('active')">🏦 Bank Transfer</div>
+              </div>
+            </div>
+            <div class="form-section">
+              <h3>Card Details</h3>
+              <div class="form-row">
+                <div class="form-group full"><label>Card Number *</label><input type="text" placeholder="4242 4242 4242 4242" maxlength="19"></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group full"><label>Cardholder Name *</label><input type="text" placeholder="John Doe"></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label>Expiry Date *</label><input type="text" placeholder="MM/YY" maxlength="5"></div>
+                <div class="form-group"><label>CVC *</label><input type="text" placeholder="123" maxlength="4"></div>
+              </div>
+            </div>
+            <div style="display:flex;gap:12px">
+              <button class="btn btn-secondary btn-lg" onclick="state.checkoutStep=1;render();window.scrollTo(0,0)">← Back</button>
+              <button class="btn btn-primary btn-lg" style="flex:1" onclick="state.orderPlaced=true;state.orderNumber='ALG-'+Math.random().toString(36).substr(2,8).toUpperCase();state.cart=[];state.promoDiscount=0;saveState();render();window.scrollTo(0,0)">🔒 Place Order — $${total.toFixed(2)}</button>
+            </div>
+            <p style="text-align:center;margin-top:16px;font-size:13px;color:var(--gray-500)">🔒 Your payment information is encrypted and secure</p>
+          `}
+        </div>
+        <div class="cart-summary">
+          <h2>Order Summary</h2>
+          ${state.cart.map(c=>`
+            <div style="display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--gray-200)">
+              <span style="font-size:28px">${c.emoji}</span>
+              <div style="flex:1"><div style="font-size:14px;font-weight:600">${c.name}</div><div style="font-size:12px;color:var(--gray-500)">Qty: ${c.qty}</div></div>
+              <span style="font-weight:700">$${(c.price*c.qty).toFixed(2)}</span>
+            </div>`).join('')}
+          <div style="margin-top:16px">
+            <div class="summary-row"><span>Subtotal</span><span>$${subtotal.toFixed(2)}</span></div>
+            ${state.promoDiscount?`<div class="summary-row" style="color:var(--green-600)"><span>Discount (${state.promoDiscount}%)</span><span>-$${discountAmt.toFixed(2)}</span></div>`:''}
+            <div class="summary-row"><span>Shipping</span><span>${shipping?'$'+shipping.toFixed(2):'FREE'}</span></div>
+            <div class="summary-row"><span>Tax</span><span>$${tax.toFixed(2)}</span></div>
+            <div class="summary-row total"><span>Total</span><span>$${total.toFixed(2)}</span></div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderOrderConfirmation(){
+  return `
+    <div class="order-confirmation" style="padding:80px 20px;min-height:60vh">
+      <div class="check-icon">✓</div>
+      <h1>Order Confirmed!</h1>
+      <p class="order-number">Order #${state.orderNumber}</p>
+      <p style="color:var(--gray-600);margin-bottom:32px">Thank you for your purchase! A confirmation email has been sent. Your algae air purifier is on its way!</p>
+      <div class="order-timeline">
+        <div class="timeline-item"><div class="timeline-dot done">✓</div><div class="timeline-info"><h4>Order Placed</h4><p>Just now</p></div></div>
+        <div class="timeline-item"><div class="timeline-dot done">✓</div><div class="timeline-info"><h4>Payment Confirmed</h4><p>Payment processed successfully</p></div></div>
+        <div class="timeline-item"><div class="timeline-dot pending">📦</div><div class="timeline-info"><h4>Processing</h4><p>Your order is being prepared</p></div></div>
+        <div class="timeline-item"><div class="timeline-dot pending">🚚</div><div class="timeline-info"><h4>Shipping</h4><p>Estimated delivery: 3-5 business days</p></div></div>
+        <div class="timeline-item"><div class="timeline-dot pending">🏠</div><div class="timeline-info"><h4>Delivered</h4><p>Arriving soon!</p></div></div>
+      </div>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px">
+        <button class="btn btn-primary btn-lg" onclick="state.orderPlaced=false;state.checkoutStep=1;navigate('shop')">Continue Shopping</button>
+        <button class="btn btn-secondary btn-lg" onclick="navigate('home')">Back to Home</button>
+      </div>
+    </div>`;
+}
+
+function renderWishlist(){
+  return `
+    <div class="container wishlist-page">
+      <h1 class="section-title" style="margin-bottom:8px">My Wishlist</h1>
+      <p class="section-sub" style="margin-bottom:32px">${state.wishlist.length} item${state.wishlist.length!==1?'s':''} saved</p>
+      ${state.wishlist.length?`<div class="products-grid">${state.wishlist.map(w=>{const p=products.find(x=>x.id===w.id);return p?renderProductCard(p):'';}).join('')}</div>`:`
+        <div class="empty-cart">
+          <span>♡</span>
+          <h2>Your wishlist is empty</h2>
+          <p>Save your favorite algae purifiers to buy later!</p>
+          <button class="btn btn-primary btn-lg" onclick="navigate('shop')">Browse Products →</button>
+        </div>`}
+    </div>`;
+}
+
+function renderAbout(){
+  return `
+    <div class="about-hero">
+      <div class="container">
+        <h1>About AlgaeAir</h1>
+        <p>We're on a mission to revolutionize air purification using nature's most powerful air cleanser — microalgae.</p>
+      </div>
+    </div>
+    <section class="about-section">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-text">
+            <h2>Our Story</h2>
+            <p>Founded in 2020 by a team of environmental scientists and engineers, AlgaeAir was born from a simple observation: microalgae are Earth's most efficient air purifiers, responsible for producing over 50% of the world's oxygen.</p>
+            <p>We asked ourselves — what if we could harness this incredible natural technology and bring it indoors? After years of research and development, we created the world's first consumer algae-based air purification system.</p>
+            <p>Today, AlgaeAir serves over 50,000 customers worldwide, helping them breathe cleaner, fresher air while reducing their carbon footprint.</p>
+          </div>
+          <div class="about-image">🌿🔬</div>
+        </div>
+      </div>
+    </section>
+    <section class="about-section" style="background:var(--green-50)">
+      <div class="container">
+        <div class="section-header" style="margin-bottom:40px"><h2 class="section-title">Our Values</h2></div>
+        <div class="values-grid">
+          <div class="value-card"><div class="v-icon">🌍</div><h3>Sustainability First</h3><p>Every product is carbon neutral, using biodegradable materials and renewable energy.</p></div>
+          <div class="value-card"><div class="v-icon">🔬</div><h3>Science-Driven</h3><p>Our technology is backed by peer-reviewed research and continuous innovation.</p></div>
+          <div class="value-card"><div class="v-icon">❤️</div><h3>Health Focused</h3><p>We believe everyone deserves to breathe clean, pure air.</p></div>
+          <div class="value-card"><div class="v-icon">🤝</div><h3>Community</h3><p>We support environmental initiatives and clean air advocacy worldwide.</p></div>
+          <div class="value-card"><div class="v-icon">💡</div><h3>Innovation</h3><p>Constantly pushing boundaries in bio-technology and air purification.</p></div>
+          <div class="value-card"><div class="v-icon">🌱</div><h3>Transparency</h3><p>Open about our materials, processes, and environmental impact.</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="about-section">
+      <div class="container">
+        <div class="section-header" style="margin-bottom:40px"><h2 class="section-title">Our Team</h2></div>
+        <div class="team-grid">
+          <div class="team-card"><div class="avatar">👩‍🔬</div><h4>Dr. Maya Chen</h4><p>CEO & Co-Founder</p></div>
+          <div class="team-card"><div class="avatar">👨‍💻</div><h4>Alex Rivera</h4><p>CTO & Co-Founder</p></div>
+          <div class="team-card"><div class="avatar">👩‍🎨</div><h4>Sarah Kim</h4><p>Head of Design</p></div>
+          <div class="team-card"><div class="avatar">👨‍🔧</div><h4>Marcus Johnson</h4><p>Head of Engineering</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="stats-bar">
+      <div class="container">
+        <div><div class="stat-icon">🌍</div><div class="stat-value">30+</div><div class="stat-label">Countries Served</div></div>
+        <div><div class="stat-icon">🌿</div><div class="stat-value">50K+</div><div class="stat-label">Units Sold</div></div>
+        <div><div class="stat-icon">🌳</div><div class="stat-value">1M+</div><div class="stat-label">kg CO₂ Absorbed</div></div>
+        <div><div class="stat-icon">⭐</div><div class="stat-value">4.8</div><div class="stat-label">Average Rating</div></div>
+      </div>
+    </section>`;
+}
+
+function renderContact(){
+  return `
+    <div class="container contact-page">
+      <div class="section-header" style="margin-bottom:48px"><h2 class="section-title">Get in Touch</h2><p class="section-sub" style="margin:0 auto">Have questions? We'd love to hear from you.</p></div>
+      <div class="contact-grid">
+        <div class="contact-form">
+          <h2>Send us a Message</h2>
+          ${state.contactSent?`<div style="text-align:center;padding:40px;background:var(--green-50);border-radius:var(--radius-xl)"><span style="font-size:48px;display:block;margin-bottom:16px">✉️</span><h3>Message Sent!</h3><p style="color:var(--gray-500);margin-top:8px">We'll get back to you within 24 hours.</p><button class="btn btn-primary" style="margin-top:16px" onclick="state.contactSent=false;render()">Send Another</button></div>`:`
+          <div class="form-row">
+            <div class="form-group"><label>First Name</label><input type="text" placeholder="John"></div>
+            <div class="form-group"><label>Last Name</label><input type="text" placeholder="Doe"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group full"><label>Email</label><input type="email" placeholder="john@example.com"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group full"><label>Subject</label><select><option>General Inquiry</option><option>Product Support</option><option>Order Issue</option><option>Partnership</option><option>Press</option></select></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group full"><label>Message</label><textarea style="padding:10px 14px;border:1px solid var(--gray-200);border-radius:var(--radius);font-size:14px;outline:none;min-height:120px;resize:vertical;width:100%" placeholder="Tell us how we can help..."></textarea></div>
+          </div>
+          <button class="btn btn-primary btn-lg btn-full" onclick="state.contactSent=true;addToast('✅ Message sent successfully!');render()">Send Message →</button>`}
+        </div>
+        <div class="contact-info">
+          <h2>Contact Info</h2>
+          <div class="contact-info-item"><div class="ci-icon">📍</div><div><h4>Address</h4><p>123 Green Innovation Blvd<br>San Francisco, CA 94105</p></div></div>
+          <div class="contact-info-item"><div class="ci-icon">📧</div><div><h4>Email</h4><p>hello@algaeair.com<br>support@algaeair.com</p></div></div>
+          <div class="contact-info-item"><div class="ci-icon">📞</div><div><h4>Phone</h4><p>1-800-ALGAE-AIR<br>Mon-Fri 9am-6pm PST</p></div></div>
+          <div class="contact-info-item"><div class="ci-icon">💬</div><div><h4>Live Chat</h4><p>Available 24/7 on our website</p></div></div>
+        </div>
+      </div>
+    </div>
+    <section class="faq-section">
+      <div class="container">
+        <div class="section-header" style="margin-bottom:32px"><h2 class="section-title">Frequently Asked Questions</h2></div>
+        ${[
+          {q:"How does algae air purification work?",a:"Our purifiers contain living microalgae cultures that naturally absorb CO₂, pollutants, and VOCs through photosynthesis. They then release fresh, oxygen-rich air — the same process that makes forests and oceans our planet's lungs."},
+          {q:"How often do I need to replace the algae cartridge?",a:"Depending on your model, algae cartridges last 4-18 months. The purifier will alert you when it's time for a replacement. Our subscription service can auto-ship new cartridges so you never run out."},
+          {q:"Is it safe to have living algae in my home?",a:"Absolutely! The microalgae used in our purifiers are completely safe, non-toxic, and sealed within the cartridge system. They pose no risk to humans, pets, or other plants."},
+          {q:"What's your return policy?",a:"We offer a 30-day money-back guarantee on all products. If you're not completely satisfied, return it for a full refund — no questions asked. We also provide a 2-year warranty on all purifiers."},
+          {q:"Do you ship internationally?",a:"Yes! We ship to over 30 countries worldwide. International shipping rates and delivery times vary by location. Free shipping is available on US orders over $100."},
+          {q:"How loud are the purifiers?",a:"Our purifiers are designed for whisper-quiet operation. The AlgaeAir Mini operates at just 18 dB (quieter than a whisper), while our largest commercial unit reaches only 55 dB at maximum setting."}
+        ].map((f,i)=>`
+          <div class="faq-item ${state.openFaq===i?'open':''}" onclick="state.openFaq=state.openFaq===${i}?null:${i};render()">
+            <div class="faq-question"><span>${f.q}</span><span>${state.openFaq===i?'−':'+'}</span></div>
+            <div class="faq-answer">${f.a}</div>
+          </div>`).join('')}
+      </div>
+    </section>`;
+}
+
+// ============================
+// RENDER
+// ============================
+function render(){
+  let pageContent = '';
+  switch(state.page){
+    case 'home': pageContent = renderHome(); break;
+    case 'shop': pageContent = renderShop(); break;
+    case 'product': pageContent = renderProductPage(); break;
+    case 'cart': pageContent = renderCart(); break;
+    case 'checkout': pageContent = renderCheckout(); break;
+    case 'wishlist': pageContent = renderWishlist(); break;
+    case 'about': pageContent = renderAbout(); break;
+    case 'contact': pageContent = renderContact(); break;
+    default: pageContent = renderHome();
+  }
+  document.getElementById('app').innerHTML = renderHeader() + '<main>' + pageContent + '</main>' + renderFooter() + renderToasts();
+}
+
+// Header scroll effect
+window.addEventListener('scroll',()=>{
+  const h = document.getElementById('mainHeader');
+  if(h) h.classList.toggle('scrolled', window.scrollY > 10);
+});
+
+// Initial render
+render();
+</script>
+</body>
+</html>
